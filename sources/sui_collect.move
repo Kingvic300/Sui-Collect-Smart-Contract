@@ -26,6 +26,11 @@ module sui_collect::sui_collect {
         edition: u64,
     }
 
+    public struct VerificationEvent has key {
+        id: UID,
+        user: address,
+    }
+
     public struct TransferEvent has copy, drop {
         from: address,
         to: address,
@@ -64,6 +69,11 @@ module sui_collect::sui_collect {
     public struct Registry has key, store { // Added 'store'
         id: UID,
         hashes: Table<vector<u8>, bool>,
+    }
+
+    public struct VerificationRegistry has key, store { // Added 'store'
+        id: UID,
+        verified_users: Table<address, bool>,
     }
 
     public struct Collection has key, store { // Added 'store'
