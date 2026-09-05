@@ -98,9 +98,6 @@ module sui_collect::sui_collect {
         listings: Table<ID, Listing>,
     }
 
-    /// -------------------------
-    /// Initialization helpers
-    /// -------------------------
     public fun init_registry(ctx: &mut TxContext): Registry {
         Registry {
             id: object::new(ctx),
@@ -135,9 +132,7 @@ module sui_collect::sui_collect {
         }
     }
 
-    /// -------------------------
-    /// Minting (duplicate-safe)
-    /// -------------------------
+ 
     public fun mint_into_collection(
         registry: &mut Registry,
         collection: &mut Collection,
@@ -192,9 +187,7 @@ module sui_collect::sui_collect {
         mint_into_collection(registry, collection, content_hash, cid, ctx)
     }
 
-    /// -------------------------
-    /// Transfers
-    /// -------------------------
+
     public fun safe_transfer(nft: Collectible, to: address, ctx: &mut TxContext) {
         let from = sender(ctx);
         let nft_id = object::id(&nft);
@@ -206,9 +199,6 @@ module sui_collect::sui_collect {
         transfer::public_transfer(nft, to);
     }
 
-    /// -------------------------
-    /// Burn NFT
-    /// -------------------------
     public fun burn(nft: Collectible, ctx: &mut TxContext) {
         let caller = sender(ctx);
         let nft_id = object::id(&nft);
